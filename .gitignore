@@ -1,0 +1,35 @@
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Ignore testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ignore log files
+logs/
+*.log
+
+# Ignore IDE/editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Additional Python ignores
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.DS_Store  # Si alguien usa macOS
+.python-version  # Archivo presente en tu raíz, probablemente personal (pyenv)

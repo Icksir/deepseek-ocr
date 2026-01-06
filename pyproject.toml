@@ -1,0 +1,72 @@
+[project]
+name = "biobit-ocr"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "transformers (>=4.46.3)",
+    "tokenizers (>=0.20.3)",
+    "einops (>=0.8.1,<0.9.0)",
+    "addict (>=2.4.0,<3.0.0)",
+    "easydict (>=1.13,<2.0)",
+    "psutil (>=7.1.3,<8.0.0)",
+    "ninja (>=1.13.0,<2.0.0)",
+    "packaging (>=25.0,<26.0)",
+    "torch (>=2.4.0)",
+    "torchvision (>=0.19.0)",
+    "torchaudio (>=2.4.0)",
+    "matplotlib (>=3.10.7,<4.0.0)",
+    "pdf2image (>=1.17.0,<2.0.0)",
+    "pydantic-settings (>=2.12.0,<3.0.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "fastapi (>=0.124.0,<0.125.0)",
+    "mlflow (>=3.7.0,<4.0.0)",
+    "pytest (>=9.0.2,<10.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "accelerate (>=1.12.0,<2.0.0)",
+    "pypdf (>=6.4.1,<7.0.0)",
+    "pymupdf4llm (>=0.2.7,<0.3.0)",
+    "beautifulsoup4 (>=4.14.3,<5.0.0)",
+    "lxml (>=6.0.2,<7.0.0)",
+    "redis (>=7.1.0,<8.0.0)",
+    "rq (>=2.6.1,<3.0.0)",
+    "msgpack (>=1.1.2,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [
+    {include = "biobit_ocr", from = "src"},
+    {include = "api", from = "src"},
+    {include = "settings", from = "src"},
+    {include = "utils", from = "src"},
+    {include = "worker", from = "src"}
+    ]
+
+[[tool.poetry.source]]
+name = "pytorch-gpu-src"
+url = "https://download.pytorch.org/whl/cu128"
+priority = "explicit"
+
+
+[[tool.poetry.source]]
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
+priority = "supplemental"
+
+[tool.poetry.dependencies]
+torch = {source = "pytorch-gpu-src"}
+torchvision = {source = "pytorch-gpu-src"}
+torchaudio = {source = "pytorch-gpu-src"}
+vllm = {allow-prereleases = true}
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ipykernel (>=7.1.0,<8.0.0)"
+]
